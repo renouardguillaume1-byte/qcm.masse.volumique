@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QCM : La masse volumique - Niveau Seconde</title>
+    <style>
+        /* Variables CSS */
+        :root {
+            --bg-page: #F4F7FA;
+            --bg-container: #FFFFFF;
+            --primary-blue: #1F6FEB;
+            --success-green: #22C55E;
+            --danger-red: #EF4444;
+            --accent-yellow: #FFD166;
+            --border-light: #E6EEF8;
+            --text-dark: #000000;
+            --hover-bg: #F0F6FF;
+            --correct-bg: rgba(34,197,94,0.12);
+            --incorrect-bg: rgba(239,68,68,0.08);
+        }
+
+        /* Reset et base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            background-color: white;
+            color: var(--text-dark);
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        /* Conteneur principal */
+        .container {
+            max-width: 980px;
+            margin: 40px auto;
+            padding: 24px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(31,111,235,0.08);
+        }
+
+        /* Header */
+        header h1 {
+            font-size: 32px;
+            line-height: 1.1;
+            margin-bottom: 16px;
+            color: var(--text-dark);
+        }
+
+        header p {
+            font-size: 16px;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        /* Barre de progression */
+        .progress-container {
+            margin-bottom: 24px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--border-light);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary-blue);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            margin-top: 8px;
+            font-size: 14px;
+        }
+
+        /* Questions */
+        .question-card {
+            background: white;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 14px;
+            border: 1px solid var(--border-light);
+            text-align: left;
+        }
+
+        .question-title {
+            font-size: 18px;
+            margin-bottom: 16px;
+            font-weight: bold;
+        }
+
+        /* Options */
+        .option {
+            display: block;
+            width: 100%;
+            height: 56px;
+            padding: 12px 16px;
+            margin: 8px 0;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+        }
+
+        .option:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(31,111,235,0.06);
+        }
+
+        .option input[type="radio"] {
+            margin-right: 12px;
+        }
+
+        .option.selected {
+            border-color: var(--primary-blue);
+            background: var(--hover-bg);
+        }
+
+        .option.correct {
+            background: var(--correct-bg);
+            border-color: var(--success-green);
+        }
+
+        .option.incorrect {
+            background: var(--incorrect-bg);
+            border-color: var(--danger-red);
+        }
+
+        /* Messages de feedback */
+        .feedback {
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .feedback.correct {
+            background: var(--correct-bg);
+            color: #166534;
+        }
+
+        .feedback.incorrect {
+            background: var(--incorrect-bg);
+            color: #991b1b;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        /* Explications */
+        .explanation {
+            margin-top: 16px;
+            padding: 16px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-blue);
+            display: none;
+            text-align: left;
+        }
+
+        .explanation.show {
+            display: block;
+        }
+
+        /* Boutons */
+        .btn {
+            height: 48px;
+            padding: 12px 18px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-family: Arial, sans-serif;
+            transition: all 0.3s ease;
+            margin: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: #1557c7;
+        }
+
+        .btn-primary:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: var(--border-light);
+            color: var(--text-dark);
+        }
+
+        .btn-secondary:hover {
+            background: #d1d9e8;
+        }
+
+        /* Score */
+        .score-display {
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .score-display.show {
+            display: block;
+        }
+
+        .score-success {
+            background: var(--correct-bg);
+            border: 2px solid var(--success-green);
+            color: #166534;
+        }
+
+        .score-warning {
+            background: var(--incorrect-bg);
+            border: 2px solid var(--danger-red);
+            color: #991b1b;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container {
+                margin: 16px;
+                padding: 16px;
+            }
+
+            header h1 {
+                font-size: 24px;
+            }
+
+            .question-title {
+                font-size: 16px;
+            }
+
+            .option {
+                font-size: 14px;
+                height: auto;
+                min-height: 48px;
+                padding: 12px;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background: white;
+                font-size: 12pt;
+            }
+
+            .container {
+                max-width: none;
+                box-shadow: none;
+                margin: 0;
+                padding: 20px;
+            }
+
+            .btn, .progress-container {
+                display: none !important;
+            }
+
+            .print-table {
+                width: 940px;
+                border-collapse: collapse;
+                margin-top: 20px;
+            }
+
+            .print-table th,
+            .print-table td {
+                border: 1px solid #000;
+                padding: 8px;
+                height: 84px;
+                vertical-align: top;
+                text-align: left;
+            }
+
+            .print-table th {
+                background-color: #f0f0f0;
+                font-weight: bold;
+            }
+
+            .explanation {
+                display: block !important;
+                background: white;
+                border: 1px solid #ccc;
+                page-break-inside: avoid;
+            }
+
+            .question-card {
+                page-break-inside: avoid;
+                border: 1px solid #ccc;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>QCM : La masse volumique</h1>
+            <p>Niveau Seconde - Réponds aux 10 questions. Clique sur Soumettre pour voir les corrections.</p>
+            <button class="btn btn-secondary" onclick="resetQuiz()">Réinitialiser</button>
+        </header>
+
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText">0/10 questions répondues (0%)</div>
+        </div>
+
+        <div class="score-display" id="scoreDisplay" aria-live="polite"></div>
+
+        <main>
+            <form id="quizForm"></form>
+        </main>
+
+        <footer>
+            <button class="btn btn-primary" id="submitBtn" disabled onclick="submitQuiz()">Soumettre</button>
+            <button class="btn btn-secondary" id="retryBtn" style="display: none;" onclick="resetQuiz()">Réessayer</button>
+        </footer>
+    </div>
+
+    <script>
+        // Données des questions
+        const questionsData = [
+            {
+                id: 1,
+                question: "Quelle est la relation reliant la masse m, le volume V et la masse volumique ρ ?",
+                options: ["ρ = m × V", "ρ = m / V", "ρ = V / m", "ρ = m + V"],
+                correctIndex: 1,
+                explanation: "La masse volumique exprime combien de masse est contenue dans un volume donné. On la calcule toujours en divisant la masse par le volume. Les autres propositions mélangent les deux grandeurs sans rapport correct. C'est donc bien ρ = m / V."
+            },
+            {
+                id: 2,
+                question: "Quelle est l'unité officielle de la masse volumique dans le S.I. ?",
+                options: ["kg", "m³", "kg/m³", "g/cm³"],
+                correctIndex: 2,
+                explanation: "Dans le système international, la masse s'exprime en kilogrammes et le volume en mètres cubes. On divise donc des kilogrammes par des mètres cubes, ce qui donne l'unité officielle kg/m³. Les autres unités sont soit incomplètes, soit non conformes."
+            },
+            {
+                id: 3,
+                question: "Un objet a une masse de 500 g et un volume de 250 cm³. Quelle est sa masse volumique ?",
+                options: ["0,5 g/cm³", "2 g/cm³", "5 g/cm³", "20 g/cm³"],
+                correctIndex: 1,
+                explanation: "Ici, on compare une masse en grammes et un volume en centimètres cubes. Quand on divise 500 g par 250 cm³, on obtient 2 g/cm³. Cela signifie que chaque centimètre cube de cette matière contient deux grammes. Cette valeur reste cohérente avec une matière plus dense que l'eau."
+            },
+            {
+                id: 4,
+                question: "Un liquide a une masse de 1,2 kg pour un volume de 1,5 L. Sa masse volumique vaut :",
+                options: ["0,8 kg/L", "1,2 kg/L", "1,5 kg/L", "1,8 kg/L"],
+                correctIndex: 0,
+                explanation: "La masse volumique d'un liquide se calcule en divisant la masse par le volume. Avec 1,2 kg et 1,5 L, on obtient environ 0,8 kg/L. En comparant, on voit que ce liquide est un peu moins dense que l'eau, ce qui expliquerait qu'un objet puisse y flotter plus facilement."
+            },
+            {
+                id: 5,
+                question: "La masse volumique de l'eau à température ambiante est d'environ :",
+                options: ["0,1 kg/m³", "1 kg/m³", "100 kg/m³", "1000 kg/m³"],
+                correctIndex: 3,
+                explanation: "L'eau est souvent utilisée comme référence car sa masse volumique est de 1000 kg/m³, soit 1 g/cm³. Cette valeur pratique permet de savoir qu'un litre d'eau a une masse d'un kilogramme. Les autres valeurs proposées sont très éloignées et ne correspondent pas."
+            },
+            {
+                id: 6,
+                question: "Si un corps a une masse volumique plus petite que celle de l'eau, il va :",
+                options: ["couler au fond", "rester immobile dans l'eau", "flotter à la surface", "se dissoudre dans l'eau"],
+                correctIndex: 2,
+                explanation: "Un objet flotte si sa masse volumique est inférieure à celle du liquide. Dans le cas de l'eau, cela signifie que sa densité est plus faible. Par exemple, le bois flotte car sa masse volumique est inférieure à celle de l'eau, alors qu'un caillou coule."
+            },
+            {
+                id: 7,
+                question: "On mesure une masse en kilogrammes et un volume en litres. Avant de calculer une masse volumique en kg/m³, il faut :",
+                options: ["convertir les kilogrammes en grammes", "convertir les litres en m³", "convertir les kilogrammes en tonnes", "convertir les litres en cm³"],
+                correctIndex: 1,
+                explanation: "Pour travailler avec l'unité officielle kg/m³, il faut absolument convertir le volume en mètres cubes. Comme 1 L correspond à 0,001 m³, on doit passer par cette étape avant de faire le calcul. Sans conversion, on risque d'obtenir une valeur fausse."
+            },
+            {
+                id: 8,
+                question: "La masse volumique est une grandeur :",
+                options: ["intensive (elle ne dépend pas de la quantité de matière)", "extensive (elle dépend de la masse de l'échantillon)", "qui dépend de la couleur de la matière", "qui dépend seulement de la forme de l'objet"],
+                correctIndex: 0,
+                explanation: "La masse volumique est une grandeur dite intensive : elle ne dépend pas de la quantité de matière. Un petit cube de fer et un gros bloc de fer auront la même masse volumique, même si leurs masses sont différentes. C'est une propriété caractéristique du matériau."
+            },
+            {
+                id: 9,
+                question: "Parmi ces substances, laquelle a une masse volumique la plus proche de celle de l'eau ?",
+                options: ["L'air (≈ 1,3 kg/m³)", "Le bois (≈ 600 kg/m³)", "L'huile (≈ 900 kg/m³)", "Le fer (≈ 7900 kg/m³)"],
+                correctIndex: 2,
+                explanation: "La masse volumique de l'eau est proche de 1000 kg/m³. Parmi les choix proposés, c'est l'huile qui se rapproche le plus avec environ 900 kg/m³. Cela explique pourquoi l'huile flotte sur l'eau, car elle est légèrement moins dense."
+            },
+            {
+                id: 10,
+                question: "Un cylindre de métal a une masse de 3,9 kg et un volume de 500 cm³. Quelle est sa masse volumique ?",
+                options: ["7,8 g/cm³", "0,78 g/cm³", "7800 g/cm³", "390 g/cm³"],
+                correctIndex: 0,
+                explanation: "Avec une masse de plusieurs kilos et un petit volume, on obtient une masse volumique très élevée. Le résultat est environ 7,8 g/cm³, ce qui correspond bien à des métaux comme le fer. Cette valeur montre qu'il s'agit d'une matière beaucoup plus dense que l'eau."
+            }
+        ];
+
+        // Variables globales
+        let userAnswers = {};
+        let isSubmitted = false;
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            generateQuiz();
+            updateProgress();
+        });
+
+        // Génération du quiz
+        function generateQuiz() {
+            const form = document.getElementById('quizForm');
+            form.innerHTML = '';
+
+            questionsData.forEach((question, index) => {
+                const questionCard = document.createElement('div');
+                questionCard.className = 'question-card';
+                questionCard.innerHTML = `
+                    <fieldset aria-labelledby="q${question.id}-label">
+                        <legend id="q${question.id}-label" class="question-title">
+                            Question ${question.id}. ${question.question}
+                        </legend>
+                        ${question.options.map((option, optionIndex) => `
+                            <label class="option" for="q${question.id}_${optionIndex}">
+                                <input type="radio" 
+                                       id="q${question.id}_${optionIndex}" 
+                                       name="q${question.id}" 
+                                       value="${optionIndex}"
+                                       onchange="handleAnswerChange(${question.id}, ${optionIndex})">
+                                ${option}
+                            </label>
+                        `).join('')}
+                        <div class="feedback" id="feedback${question.id}"></div>
+                        <div class="explanation" id="explanation${question.id}">
+                            <strong>Correction détaillée :</strong><br>${question.explanation}
+                        </div>
+                    </fieldset>
+                `;
+                form.appendChild(questionCard);
+            });
+        }
+
+        // Gestion des réponses
+        function handleAnswerChange(questionId, optionIndex) {
+            if (isSubmitted) return;
+
+            userAnswers[questionId] = optionIndex;
+            
+            // Mise à jour visuelle
+            const options = document.querySelectorAll(`input[name="q${questionId}"]`);
+            options.forEach((option, index) => {
+                const label = option.closest('.option');
+                if (index === optionIndex) {
+                    label.classList.add('selected');
+                } else {
+                    label.classList.remove('selected');
+                }
+            });
+
+            updateProgress();
+        }
+
+        // Mise à jour de la progression
+        function updateProgress() {
+            const answeredCount = Object.keys(userAnswers).length;
+            const totalQuestions = questionsData.length;
+            const percentage = Math.round((answeredCount / totalQuestions) * 100);
+            
+            document.getElementById('progressFill').style.width = percentage + '%';
+            document.getElementById('progressText').textContent = 
+                `${answeredCount}/${totalQuestions} questions répondues (${percentage}%)`;
+            
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = answeredCount < totalQuestions;
+        }
+
+        // Soumission du quiz
+        function submitQuiz() {
+            if (isSubmitted) return;
+            
+            isSubmitted = true;
+            let correctCount = 0;
+            
+            questionsData.forEach(question => {
+                const userAnswer = userAnswers[question.id];
+                const isCorrect = userAnswer === question.correctIndex;
+                
+                if (isCorrect) {
+                    correctCount++;
+                }
+                
+                // Mise à jour visuelle des réponses
+                const options = document.querySelectorAll(`input[name="q${question.id}"]`);
+                options.forEach((option, index) => {
+                    const label = option.closest('.option');
+                    option.disabled = true;
+                    
+                    if (index === question.correctIndex) {
+                        label.classList.add('correct');
+                    }
+                    
+                    if (index === userAnswer && !isCorrect) {
+                        label.classList.add('incorrect');
+                    }
+                });
+                
+                // Affichage du message de feedback
+                const feedback = document.getElementById(`feedback${question.id}`);
+                if (isCorrect) {
+                    feedback.textContent = "Bonne réponse";
+                    feedback.className = "feedback correct show";
+                } else {
+                    feedback.textContent = "Mauvaise réponse";
+                    feedback.className = "feedback incorrect show";
+                }
+                
+                // Affichage de l'explication
+                const explanation = document.getElementById(`explanation${question.id}`);
+                explanation.classList.add('show');
+            });
+            
+            // Affichage du score
+            displayScore(correctCount);
+            
+            // Mise à jour de l'interface
+            document.getElementById('submitBtn').style.display = 'none';
+            document.getElementById('retryBtn').style.display = 'inline-block';
+        }
+
+        // Affichage du score
+        function displayScore(correctCount) {
+            const totalQuestions = questionsData.length;
+            const percentage = Math.round((correctCount / totalQuestions) * 100);
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            
+            let message;
+            let className;
+            
+            if (percentage >= 70) {
+                message = `Score obtenu : ${correctCount}/${totalQuestions} (${percentage}%) - Bravo !`;
+                className = 'score-success';
+            } else {
+                message = `Score obtenu : ${correctCount}/${totalQuestions} (${percentage}%) - À retravailler !`;
+                className = 'score-warning';
+            }
+            
+            scoreDisplay.textContent = message;
+            scoreDisplay.className = `score-display show ${className}`;
+        }
+
+        // Réinitialisation
+        function resetQuiz() {
+            userAnswers = {};
+            isSubmitted = false;
+            
+            // Reset des réponses
+            const radios = document.querySelectorAll('input[type="radio"]');
+            radios.forEach(radio => {
+                radio.checked = false;
+                radio.disabled = false;
+            });
+            
+            // Reset des styles
+            const options = document.querySelectorAll('.option');
+            options.forEach(option => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+            });
+            
+            // Masquer les feedbacks et explications
+            const feedbacks = document.querySelectorAll('.feedback');
+            feedbacks.forEach(feedback => {
+                feedback.classList.remove('show');
+            });
+            
+            const explanations = document.querySelectorAll('.explanation');
+            explanations.forEach(explanation => {
+                explanation.classList.remove('show');
+            });
+            
+            // Reset de l'interface
+            document.getElementById('scoreDisplay').classList.remove('show');
+            document.getElementById('submitBtn').style.display = 'inline-block';
+            document.getElementById('submitBtn').disabled = true;
+            document.getElementById('retryBtn').style.display = 'none';
+            
+            // Mise à jour de la progression
+            updateProgress();
+        }
+    </script>
+</body>
+</html>
